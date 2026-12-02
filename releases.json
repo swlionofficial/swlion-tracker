@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-11-30T21:10:30.426434+00:00",
+  "updated_at": "2026-12-02T08:42:57.951015+00:00",
   "releases": [
+    {
+      "id": "6841452736",
+      "name": "Первых нет",
+      "release_date": "2026-12-01",
+      "duration": "3:42",
+      "cover_large": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/88/35/73/883573d4-387e-4f7b-a033-7e5dcb096b3f/cover.jpg/1000x1000bb.jpg",
+      "cover_small": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/88/35/73/883573d4-387e-4f7b-a033-7e5dcb096b3f/cover.jpg/300x300bb.jpg",
+      "spotify_url": "https://open.spotify.com/artist/24zGJwyyCrVEqfvQKC8Act",
+      "apple_url": "https://music.apple.com/us/album/%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D1%85-%D0%BD%D0%B5%D1%82-single/6841452736?uo=4"
+    },
     {
       "id": "6840850441",
       "name": "Зерно",
