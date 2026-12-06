@@ -32,6 +32,11 @@ TELEGRAM_CHAT = "@swlionofficial"
 REPO_ROOT = Path(__file__).parent
 RELEASES_FILE = REPO_ROOT / "releases.json"
 INDEX_FILE = REPO_ROOT / "index.html"
+CLIPS_FILE = REPO_ROOT / "clips.json"
+
+YOUTUBE_CHANNEL_ID = "UCuemoSObAX-3lS-1YoCMFrw"  # @swlionsg
+YOUTUBE_FEED_URL = f"https://www.youtube.com/feeds/videos.xml?channel_id={YOUTUBE_CHANNEL_ID}"
+YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@swlionsg"
 
 PROFILES = {
     "spotify": "https://open.spotify.com/artist/24zGJwyyCrVEqfvQKC8Act",
@@ -169,6 +174,156 @@ def escape_html(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+# --- YouTube clips -----------------------------------------------------------
+# Every regular video on @swlionsg goes to the Clips section automatically.
+# Shorts are skipped. To hide a clip, set "hidden": true in clips.json.
+
+def fetch_youtube_videos() -> list[dict]:
+    r = requests.get(YOUTUBE_FEED_URL, timeout=15)
+    r.raise_for_status()
+    videos = []
+    for entry in re.findall(r"<entry>(.*?)</entry>", r.text, flags=re.DOTALL):
+        vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", entry)
+        title = re.search(r"<title>(.*?)</title>", entry, flags=re.DOTALL)
+        published = re.search(r"<published>(.*?)</published>", entry)
+        link = re.search(r'<link rel="alternate" href="(.*?)"', entry)
+        if not (vid and title and published):
+            continue
+        if link and "/shorts/" in link.group(1):
+            continue
+        videos.append({
+            "id": vid.group(1),
+            "title": unescape_xml(title.group(1).strip()),
+            "published": published.group(1)[:10],
+        })
+    return videos
+
+
+def unescape_xml(s: str) -> str:
+    return (s.replace("&quot;", '"').replace("&#39;", "'").replace("&apos;", "'")
+             .replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
+
+
+def clean_clip_title(title: str) -> str:
+    """'SW..LION — Путь самурая' -> 'Путь самурая'."""
+    t = re.sub(r"^\s*SW\.\.LION\s*[-–—:|]\s*", "", title, flags=re.IGNORECASE)
+    t = re.sub(r"\s*[-–—:|]\s*SW\.\.LION\s*$", "", t, flags=re.IGNORECASE)
+    return t.strip() or title
+
+
+def load_clips() -> list[dict]:
+    if CLIPS_FILE.exists():
+        return json.loads(CLIPS_FILE.read_text(encoding="utf-8")).get("clips", [])
+    return []
+
+
+def visible_clips(clips: list[dict]) -> list[dict]:
+    shown = [c for c in clips if not c.get("hidden")]
+    return sorted(shown, key=lambda c: c["published"], reverse=True)
+
+
+def render_clips_block(clips: list[dict]) -> str:
+    shown = visible_clips(clips)
+    if not shown:
+        return "<!--CLIPS_START--><!--CLIPS_END-->"
+    cards = []
+    for c in shown:
+        parsed = datetime.strptime(c["published"], "%Y-%m-%d").date()
+        d = parsed.strftime("%b %-d · %Y") if sys.platform != "win32" else parsed.strftime("%b %d · %Y")
+        cards.append(f"""
+      <a class="clip" href="https://www.youtube.com/watch?v={c['id']}" target="_blank" rel="noopener">
+        <div class="clip-thumb">
+          <img src="https://i.ytimg.com/vi/{c['id']}/hqdefault.jpg" alt="" loading="lazy">
+          <span class="clip-play" aria-hidden="true"></span>
+        </div>
+        <div class="clip-title">{escape_html(c['name'])}</div>
+        <div class="clip-meta">{d} · YouTube</div>
+      </a>""")
+    return f"""<!--CLIPS_START-->
+  <div class="section-label" id="clips">Clips</div>
+  <div class="clips">{''.join(cards)}
+  </div>
+  <a class="clips-more" href="{YOUTUBE_CHANNEL_URL}/videos" target="_blank" rel="noopener">All videos on YouTube →</a>
+  <!--CLIPS_END-->"""
+
+
+def apply_clips_to_html(clips: list[dict]) -> None:
+    if not INDEX_FILE.exists():
+        return
+    html = INDEX_FILE.read_text(encoding="utf-8")
+    html = re.sub(r"<!--CLIPS_START-->.*?<!--CLIPS_END-->", lambda m: render_clips_block(clips),
+                  html, flags=re.DOTALL)
+    n = len(visible_clips(clips))
+    html = re.sub(r"<span><strong>\d+</strong> Clips</span>",
+                  f"<span><strong>{n}</strong> Clips</span>", html)
+    INDEX_FILE.write_text(html, encoding="utf-8")
+
+
+def post_clip_to_telegram(clip: dict) -> None:
+    """Announce a new YouTube clip: thumbnail, title and a watch button."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not token:
+        print("  ! no TELEGRAM_BOT_TOKEN, clip not posted")
+        return
+    url = f"https://www.youtube.com/watch?v={clip['id']}"
+    caption = (
+        f"🦁 <b>NEW CLIP</b>\n\n"
+        f"<b>{escape_html(clip['name'])}</b>\n"
+        f"<i>SW..LION · YouTube</i>\n\n"
+        f"{url}"
+    )
+    keyboard = {"inline_keyboard": [
+        [{"text": "Смотреть на YouTube", "url": url}],
+        [{"text": "Все клипы · SW..LION Tracker", "url": "https://tracker.swlionofficial.com/#clips"}],
+    ]}
+    photo = f"https://i.ytimg.com/vi/{clip['id']}/maxresdefault.jpg"
+    try:
+        if requests.head(photo, timeout=10).status_code != 200:
+            photo = f"https://i.ytimg.com/vi/{clip['id']}/hqdefault.jpg"
+    except Exception:
+        photo = f"https://i.ytimg.com/vi/{clip['id']}/hqdefault.jpg"
+    r = requests.post(
+        f"https://api.telegram.org/bot{token}/sendPhoto",
+        json={"chat_id": TELEGRAM_CHAT, "photo": photo, "caption": caption,
+              "parse_mode": "HTML", "reply_markup": keyboard},
+        timeout=20,
+    )
+    if not r.ok:
+        print(f"  ! Telegram {r.status_code}: {r.text}")
+        r.raise_for_status()
+    print(f"  → clip posted to {TELEGRAM_CHAT}")
+
+
+def sync_clips() -> None:
+    clips = load_clips()
+    known_ids = {c["id"] for c in clips}
+    try:
+        videos = fetch_youtube_videos()
+    except Exception as e:
+        print(f"  ! YouTube feed failed: {e}")
+        return
+    added = []
+    for v in videos:
+        if v["id"] in known_ids:
+            continue
+        clip = {"id": v["id"], "name": clean_clip_title(v["title"]),
+                "youtube_title": v["title"], "published": v["published"]}
+        clips.append(clip)
+        added.append(clip)
+        print(f"  + clip {clip['name']} ({clip['published']})")
+        try:
+            post_clip_to_telegram(clip)
+        except Exception as e:
+            print(f"    ! Telegram clip post failed: {e}")
+    if added:
+        CLIPS_FILE.write_text(json.dumps({"clips": clips}, ensure_ascii=False, indent=2) + "\n",
+                              encoding="utf-8")
+        apply_clips_to_html(clips)
+        print(f"  → clips: {len(visible_clips(clips))} shown")
+    else:
+        print("  clips: nothing new")
+
+
 # --- PWA HTML generation -----------------------------------------------------
 
 def render_release_card(release: dict, is_debut: bool) -> str:
@@ -241,6 +396,8 @@ def update_pwa_html(releases: list[dict]) -> None:
     new_block = f"""<!--RELEASES_START-->
 {hero_html}
 
+  {render_clips_block(load_clips())}
+
   <div class="section-label">All Releases</div>
   <div class="releases">
 {list_html}
@@ -271,6 +428,8 @@ def update_pwa_html(releases: list[dict]) -> None:
 def main() -> int:
     now = datetime.now(timezone.utc).isoformat()
     print(f"[{now}] Checking SW..LION catalog (iTunes API mode)...")
+
+    sync_clips()
 
     if RELEASES_FILE.exists():
         known = json.loads(RELEASES_FILE.read_text(encoding="utf-8"))

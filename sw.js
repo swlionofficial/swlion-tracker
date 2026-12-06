@@ -1,7 +1,7 @@
 // SW..LION Tracker — Service Worker v1.0
 // Caches app shell + Google Fonts + Spotify album covers for offline use.
 
-const VERSION = 'sw-lion-v1.2.1';
+const VERSION = 'sw-lion-v1.3.0';
 const APP_CACHE = `app-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
 
@@ -50,6 +50,12 @@ self.addEventListener('fetch', (event) => {
   // Skip non-GET requests
   if (request.method !== 'GET') return;
 
+  // Page itself — network first, so catalog updates show up right away
+  if (request.mode === 'navigate') {
+    event.respondWith(networkFirst(request, APP_CACHE));
+    return;
+  }
+
   // App shell — cache first
   if (APP_SHELL.includes(url.pathname.replace(/^\/[^/]+\//, './')) ||
       url.origin === self.location.origin) {
@@ -64,7 +70,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Spotify album covers — cache first (covers don't change)
-  if (url.hostname === 'i.scdn.co') {
+  if (url.hostname === 'i.scdn.co' || url.hostname === 'is1-ssl.mzstatic.com' || url.hostname === 'i.ytimg.com') {
     event.respondWith(cacheFirst(request, RUNTIME_CACHE));
     return;
   }
@@ -101,4 +107,17 @@ async function staleWhileRevalidate(request, cacheName) {
     return response;
   }).catch(() => cached);
   return cached || fetchPromise;
+}
+
+async function networkFirst(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const response = await fetch(request);
+    if (response && response.status === 200) {
+      cache.put(request, response.clone());
+    }
+    return response;
+  } catch (err) {
+    return (await cache.match(request)) || (await cache.match('./index.html')) || (await cache.match('./'));
+  }
 }

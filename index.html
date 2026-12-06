@@ -183,6 +183,47 @@ body{
 .footer a{color:var(--text-muted); text-decoration:none;}
 .footer a:active{color:var(--accent);}
 
+.stats a{color:inherit; text-decoration:none;}
+.clips{
+  display:grid; grid-auto-flow:column; grid-auto-columns:82%;
+  gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+  margin:0 -22px 12px; padding:0 22px 6px;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.clips::-webkit-scrollbar{display:none;}
+.clips:has(.clip:only-child){grid-auto-columns:100%;}
+.clip{scroll-snap-align:start; text-decoration:none; color:var(--text); display:block; min-width:0;}
+.clip-thumb{
+  position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden;
+  border:1px solid var(--border-strong); background:var(--bg-elev); margin-bottom:10px;
+}
+.clip-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+.clip-play{
+  position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px;
+  border-radius:50%; background:rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.35);
+}
+.clip-play::after{
+  content:""; position:absolute; left:21px; top:16px;
+  border-style:solid; border-width:10px 0 10px 16px;
+  border-color:transparent transparent transparent #fff;
+}
+.clip:active .clip-play{background:var(--accent);}
+.clip-title{
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:18px; line-height:1.2; margin-bottom:4px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.clip-meta{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--text-faint);
+}
+.clips-more{
+  display:inline-block; margin:4px 0 36px 2px;
+  font-family:var(--mono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--text-muted); text-decoration:none;
+}
+.clips-more:active{color:var(--accent);}
+
 @keyframes fadeUp{
   from{opacity:0; transform:translateY(8px);}
   to{opacity:1; transform:translateY(0);}
@@ -203,6 +244,7 @@ body{
     <div class="stats">
       <span><strong>56</strong> Singles</span>
       <span><strong>7</strong> Platforms</span>
+      <a href="#clips"><span><strong>1</strong> Clips</span></a>
       <span>Since <strong>Feb 11</strong></span>
     </div>
   </header>
@@ -232,6 +274,21 @@ body{
       </div>
     </div>
   </article>
+
+  <!--CLIPS_START-->
+  <div class="section-label" id="clips">Clips</div>
+  <div class="clips">
+      <a class="clip" href="https://www.youtube.com/watch?v=HedcVx1N-Yc" target="_blank" rel="noopener">
+        <div class="clip-thumb">
+          <img src="https://i.ytimg.com/vi/HedcVx1N-Yc/hqdefault.jpg" alt="" loading="lazy">
+          <span class="clip-play" aria-hidden="true"></span>
+        </div>
+        <div class="clip-title">Путь самурая</div>
+        <div class="clip-meta">Dec 4 · 2026 · YouTube</div>
+      </a>
+  </div>
+  <a class="clips-more" href="https://www.youtube.com/@swlionsg/videos" target="_blank" rel="noopener">All videos on YouTube →</a>
+  <!--CLIPS_END-->
 
   <div class="section-label">All Releases</div>
   <div class="releases">
@@ -1190,7 +1247,8 @@ body{
       <strong>Profiles</strong><br>
       <a href="https://open.spotify.com/artist/24zGJwyyCrVEqfvQKC8Act">Spotify</a> ·
       <a href="https://music.apple.com/us/artist/sw-lion/1876097912">Apple</a> ·
-      <a href="https://music.youtube.com/channel/UC4dRl3sUa19Ajrx6g-1Ca_Q">YouTube</a> ·
+      <a href="https://music.youtube.com/channel/UC4dRl3sUa19Ajrx6g-1Ca_Q">YouTube Music</a> ·
+      <a href="https://www.youtube.com/@swlionsg">YouTube</a> ·
       <a href="https://www.deezer.com/en/artist/372829941">Deezer</a> ·
       <a href="https://tidal.com/artist/74357183/u">Tidal</a> ·
       <a href="https://music.yandex.ru/artist/25564087">Yandex</a> ·
