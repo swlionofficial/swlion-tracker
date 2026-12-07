@@ -28,6 +28,10 @@ ITUNES_LOOKUP_URL = "https://itunes.apple.com/lookup"
 
 ARTIST_SPOTIFY_URL = "https://open.spotify.com/artist/24zGJwyyCrVEqfvQKC8Act"
 TELEGRAM_CHAT = "@swlionofficial"
+# Auto-posting to Telegram is off: release and clip posts are published
+# manually by the media manager after the owner's approval.
+# Set TELEGRAM_AUTOPOST=1 in the workflow env to turn it back on.
+TELEGRAM_AUTOPOST = os.environ.get("TELEGRAM_AUTOPOST") == "1"
 
 REPO_ROOT = Path(__file__).parent
 RELEASES_FILE = REPO_ROOT / "releases.json"
@@ -120,6 +124,9 @@ def normalize_release(album: dict, duration: str) -> dict:
 
 def post_to_telegram(release: dict) -> None:
     """Post release announcement with cover photo and platform buttons."""
+    if not TELEGRAM_AUTOPOST:
+        print(f"  · Telegram autopost off, release not posted: {release.get('name')}")
+        return
     token = os.environ["TELEGRAM_BOT_TOKEN"]
 
     parsed = datetime.strptime(release["release_date"], "%Y-%m-%d").date()
@@ -261,6 +268,9 @@ def apply_clips_to_html(clips: list[dict]) -> None:
 
 def post_clip_to_telegram(clip: dict) -> None:
     """Announce a new YouTube clip: thumbnail, title and a watch button."""
+    if not TELEGRAM_AUTOPOST:
+        print(f"  · Telegram autopost off, clip not posted: {clip.get('id')}")
+        return
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
         print("  ! no TELEGRAM_BOT_TOKEN, clip not posted")
