@@ -1,7 +1,7 @@
 // SW..LION Tracker — Service Worker v1.0
 // Caches app shell + Google Fonts + Spotify album covers for offline use.
 
-const VERSION = 'sw-lion-v1.3.2';
+const VERSION = 'sw-lion-v1.3.3';
 const APP_CACHE = `app-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
 
