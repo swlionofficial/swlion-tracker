@@ -2,6 +2,16 @@
   "updated_at": "2026-12-05T17:00:10.579183+00:00",
   "releases": [
     {
+      "id": "yandex-45437961",
+      "name": "Тихая сила",
+      "release_date": "2026-12-09",
+      "duration": "3:39",
+      "cover_large": "covers/tihaya-sila-1000.jpg",
+      "cover_small": "covers/tihaya-sila-300.jpg",
+      "spotify_url": "https://open.spotify.com/artist/24zGJwyyCrVEqfvQKC8Act",
+      "yandex_url": "https://music.yandex.ru/album/45437961"
+    },
+    {
       "id": "yandex-45389335",
       "name": "The Samurai Way",
       "release_date": "2026-12-07",
