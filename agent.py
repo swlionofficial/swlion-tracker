@@ -354,7 +354,7 @@ def render_release_card(release: dict, is_debut: bool) -> str:
           <a class="pill" href="{PROFILES['deezer']}">DZ</a>
           <a class="pill" href="{PROFILES['tidal']}">TD</a>
           <a class="pill" href="{release.get('yandex_url', PROFILES['yandex'])}">YA</a>
-          <a class="pill" href="{PROFILES['vk']}">VK</a>
+          <a class="pill" href="{release.get('vk_url', PROFILES['vk'])}">VK</a>
         </div>
       </div>
     </div>"""
@@ -378,7 +378,7 @@ def render_hero(release: dict) -> str:
         <a class="pill" href="{PROFILES['deezer']}">DZ</a>
         <a class="pill" href="{PROFILES['tidal']}">TD</a>
         <a class="pill" href="{release.get('yandex_url', PROFILES['yandex'])}">YA</a>
-        <a class="pill" href="{PROFILES['vk']}">VK</a>
+        <a class="pill" href="{release.get('vk_url', PROFILES['vk'])}">VK</a>
       </div>
     </div>
   </article>"""
