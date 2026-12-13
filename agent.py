@@ -336,6 +336,13 @@ def sync_clips() -> None:
 
 # --- PWA HTML generation -----------------------------------------------------
 
+def bandlink_pill(release: dict) -> str:
+    url = release.get("bandlink_url")
+    if not url:
+        return ""
+    return f'<a class="pill" href="{url}" title="Все площадки">ALL</a>'
+
+
 def render_release_card(release: dict, is_debut: bool) -> str:
     parsed = datetime.strptime(release["release_date"], "%Y-%m-%d").date()
     short_date = parsed.strftime("%b %-d") if sys.platform != "win32" else parsed.strftime("%b %d")
@@ -355,6 +362,7 @@ def render_release_card(release: dict, is_debut: bool) -> str:
           <a class="pill" href="{PROFILES['tidal']}">TD</a>
           <a class="pill" href="{release.get('yandex_url', PROFILES['yandex'])}">YA</a>
           <a class="pill" href="{release.get('vk_url', PROFILES['vk'])}">VK</a>
+          {bandlink_pill(release)}
         </div>
       </div>
     </div>"""
@@ -379,6 +387,7 @@ def render_hero(release: dict) -> str:
         <a class="pill" href="{PROFILES['tidal']}">TD</a>
         <a class="pill" href="{release.get('yandex_url', PROFILES['yandex'])}">YA</a>
         <a class="pill" href="{release.get('vk_url', PROFILES['vk'])}">VK</a>
+        {bandlink_pill(release)}
       </div>
     </div>
   </article>"""
