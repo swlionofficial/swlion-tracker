@@ -340,7 +340,7 @@ def bandlink_pill(release: dict) -> str:
     url = release.get("bandlink_url")
     if not url:
         return ""
-    return f'<a class="pill" href="{url}" title="Все площадки">ALL</a>'
+    return f'<a class="pill" href="{url}" >Все площадки</a>'
 
 
 def render_release_card(release: dict, is_debut: bool) -> str:
