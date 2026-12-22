@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-21T22:28:42.126425+00:00",
+  "updated_at": "2026-12-22T11:18:06.055110+00:00",
   "releases": [
+    {
+      "id": "6850518546",
+      "name": "На самой медленной минуте",
+      "release_date": "2026-12-22",
+      "duration": "3:41",
+      "cover_large": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/f7/71/cff77117-b1dc-ab2f-a8d5-cd750565b998/cover.jpg/1000x1000bb.jpg",
+      "cover_small": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/f7/71/cff77117-b1dc-ab2f-a8d5-cd750565b998/cover.jpg/300x300bb.jpg",
+      "spotify_url": "https://open.spotify.com/artist/24zGJwyyCrVEqfvQKC8Act",
+      "apple_url": "https://music.apple.com/us/album/%D0%BD%D0%B0-%D1%81%D0%B0%D0%BC%D0%BE%D0%B9-%D0%BC%D0%B5%D0%B4%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9-%D0%BC%D0%B8%D0%BD%D1%83%D1%82%D0%B5-single/6850518546?uo=4"
+    },
     {
       "id": "6850223703",
       "name": "Правда и Ложь",
