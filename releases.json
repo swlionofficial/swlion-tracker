@@ -1,6 +1,26 @@
 {
-  "updated_at": "2026-12-22T11:18:06.055110+00:00",
+  "updated_at": "2026-12-24T21:13:27.128701+00:00",
   "releases": [
+    {
+      "id": "6851718693",
+      "name": "Ты дом мой",
+      "release_date": "2026-12-24",
+      "duration": "3:32",
+      "cover_large": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/00/f1/9800f138-1b10-27ea-39c2-fa6bc8a3a3f5/cover.jpg/1000x1000bb.jpg",
+      "cover_small": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/00/f1/9800f138-1b10-27ea-39c2-fa6bc8a3a3f5/cover.jpg/300x300bb.jpg",
+      "spotify_url": "https://open.spotify.com/artist/24zGJwyyCrVEqfvQKC8Act",
+      "apple_url": "https://music.apple.com/us/album/%D1%82%D1%8B-%D0%B4%D0%BE%D0%BC-%D0%BC%D0%BE%D0%B9-single/6851718693?uo=4"
+    },
+    {
+      "id": "6851718492",
+      "name": "Home in Your Arms",
+      "release_date": "2026-12-24",
+      "duration": "3:49",
+      "cover_large": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6c/d1/a7/6cd1a742-4f2f-b601-5413-459c4a37281a/cover.jpg/1000x1000bb.jpg",
+      "cover_small": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6c/d1/a7/6cd1a742-4f2f-b601-5413-459c4a37281a/cover.jpg/300x300bb.jpg",
+      "spotify_url": "https://open.spotify.com/artist/24zGJwyyCrVEqfvQKC8Act",
+      "apple_url": "https://music.apple.com/us/album/home-in-your-arms-single/6851718492?uo=4"
+    },
     {
       "id": "6850518546",
       "name": "На самой медленной минуте",
