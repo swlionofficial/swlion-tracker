@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-24T21:13:27.128701+00:00",
+  "updated_at": "2026-12-27T14:22:27.075581+00:00",
   "releases": [
+    {
+      "id": "6852654962",
+      "name": "Живые души",
+      "release_date": "2026-12-27",
+      "duration": "3:58",
+      "cover_large": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/af/26/4b/af264bb6-a912-5c49-2f19-b79ed5e8180f/cover.jpg/1000x1000bb.jpg",
+      "cover_small": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/af/26/4b/af264bb6-a912-5c49-2f19-b79ed5e8180f/cover.jpg/300x300bb.jpg",
+      "spotify_url": "https://open.spotify.com/artist/24zGJwyyCrVEqfvQKC8Act",
+      "apple_url": "https://music.apple.com/us/album/%D0%B6%D0%B8%D0%B2%D1%8B%D0%B5-%D0%B4%D1%83%D1%88%D0%B8-single/6852654962?uo=4"
+    },
     {
       "id": "6851718693",
       "name": "Ты дом мой",
